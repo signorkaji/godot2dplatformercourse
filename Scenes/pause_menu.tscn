@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bgvrq7rh0kl7d"]
+
+[ext_resource type="Script" uid="uid://caviphf60wm24" path="res://Scripts/pause_menu.gd" id="1_emv3i"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_y2c35"]
+font_size = 36
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1722213649]
+process_mode = 3
+layer = 100
+script = ExtResource("1_emv3i")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1847691181]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15, 0.15, 0.15, 0.57254905)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1324988430]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1430508871]
+layout_mode = 2
+text = "PAUSA"
+label_settings = SubResource("LabelSettings_y2c35")
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="VBoxContainer" unique_id=1365881190]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Riprendi"
+
+[node name="QuitToMenuButton" type="Button" parent="VBoxContainer" unique_id=17669459]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Menu Principale"
+
+[connection signal="pressed" from="VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitToMenuButton" to="." method="_on_quit_to_menu_button_pressed"]

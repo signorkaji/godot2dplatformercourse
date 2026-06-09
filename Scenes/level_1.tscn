@@ -1,0 +1,109 @@
+[gd_scene format=4 uid="uid://c75hg4ruxcajg"]
+
+[ext_resource type="Texture2D" uid="uid://cd5cyibfh3taw" path="res://Sprites/Backgrounds/backgroundForest.png" id="1_8ffim"]
+[ext_resource type="Script" uid="uid://8ose0r806210" path="res://Scripts/background_parallax.gd" id="1_lsmp6"]
+[ext_resource type="PackedScene" uid="uid://bgvrq7rh0kl7d" path="res://Scenes/pause_menu.tscn" id="1_wrinw"]
+[ext_resource type="TileSet" uid="uid://bwh7qur4xcvcl" path="res://Sprites/Tiles/new_tile_set.tres" id="2_xfk5q"]
+[ext_resource type="PackedScene" uid="uid://bre1el8p5tris" path="res://Scenes/player.tscn" id="3_xfk5q"]
+[ext_resource type="PackedScene" uid="uid://xesod8153hw4" path="res://Scenes/enemy.tscn" id="4_7p6j4"]
+[ext_resource type="PackedScene" uid="uid://buv1l0mbfkhmi" path="res://Scenes/coin.tscn" id="5_6444e"]
+[ext_resource type="PackedScene" uid="uid://rtet5v8j41fw" path="res://Scenes/end_flag.tscn" id="6_evi0p"]
+[ext_resource type="PackedScene" uid="uid://bgie0kn3comx4" path="res://Scenes/level_2.tscn" id="8_xrdnt"]
+
+[node name="Main" type="Node2D" unique_id=548444549]
+position = Vector2(2, 0)
+
+[node name="PauseMenu" parent="." unique_id=1722213649 instance=ExtResource("1_wrinw")]
+
+[node name="Background" type="Node2D" parent="." unique_id=820683827]
+script = ExtResource("1_lsmp6")
+
+[node name="BackgroundSprite" type="Sprite2D" parent="Background" unique_id=1966132723]
+modulate = Color(0.83, 1, 0.883833, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_8ffim")
+
+[node name="BackgroundSprite4" type="Sprite2D" parent="Background" unique_id=1963386317]
+modulate = Color(0.83, 1, 0.883833, 1)
+position = Vector2(-512, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_8ffim")
+
+[node name="BackgroundSprite5" type="Sprite2D" parent="Background" unique_id=1018558801]
+modulate = Color(0.83, 1, 0.883833, 1)
+position = Vector2(-1024, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_8ffim")
+
+[node name="BackgroundSprite2" type="Sprite2D" parent="Background" unique_id=264489453]
+modulate = Color(0.83, 1, 0.883833, 1)
+position = Vector2(512, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_8ffim")
+
+[node name="BackgroundSprite3" type="Sprite2D" parent="Background" unique_id=1052410313]
+modulate = Color(0.83, 1, 0.883833, 1)
+position = Vector2(1024, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_8ffim")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=579926064]
+tile_map_data = PackedByteArray("AAD+/wAAAAABAAEAAAD//wAAAAACAAEAAAAAAAAAAAACAAEAAAABAAAAAAADAAEAAAD+/wEAAAABAAYAAAD//wEAAAACAAYAAAAAAAEAAAACAAYAAAABAAEAAAADAAYAAAABAAIAAAADAAcAAAAAAAIAAAACAAcAAAD//wIAAAACAAcAAAD+/wIAAAABAAcAAAAFAAAAAAACAAEAAAAFAAEAAAACAAcAAAAGAAEAAAACAAcAAAAGAAAAAAACAAEAAAAHAAAAAAADAAEAAAAHAAEAAAADAAcAAAAEAAAAAAABAAEAAAAEAAEAAAABAAcAAAAKAAEAAAAAAAEAAAAKAAIAAAAAAAYAAAAKAAMAAAAAAAcAAAAOAAIAAAAAAAEAAAAOAAMAAAAAAAYAAAAOAAQAAAAAAAcAAAASAAIAAAAAAAEAAAASAAMAAAAAAAYAAAASAAQAAAAAAAcAAAAWAAIAAAAAAAAAAAAaAAAAAAABAAEAAAAaAAEAAAABAAYAAAAaAAIAAAABAAYAAAAaAAMAAAABAAYAAAAaAAQAAAABAAcAAAAbAAAAAAACAAEAAAAbAAEAAAACAAYAAAAbAAIAAAACAAYAAAAbAAMAAAACAAYAAAAbAAQAAAACAAcAAAAcAAQAAAACAAcAAAAcAAMAAAACAAYAAAAcAAIAAAACAAYAAAAcAAEAAAACAAYAAAAcAAAAAAACAAEAAAAdAAAAAAADAAEAAAAdAAEAAAADAAYAAAAdAAIAAAADAAYAAAAdAAMAAAADAAYAAAAdAAQAAAADAAcAAAAhAAAAAAABAAYAAAAhAP//AAABAAEAAAAiAP//AAACAAEAAAAjAP//AAACAAEAAAAjAAAAAAACAAYAAAAiAAAAAAACAAYAAAAhAAEAAAABAAYAAAAiAAEAAAACAAYAAAAjAAEAAAACAAYAAAAjAAIAAAACAAcAAAAiAAIAAAACAAcAAAAhAAIAAAABAAcAAAAkAAIAAAACAAcAAAAkAAEAAAACAAYAAAAkAAAAAAACAAYAAAAkAP//AAACAAEAAAAlAP//AAADAAEAAAAlAAAAAAADAAYAAAAlAAEAAAADAAYAAAAlAAIAAAADAAcAAAApAP//AAABAAEAAAAqAP//AAACAAEAAAArAP//AAACAAEAAAAsAP//AAACAAEAAAAtAP//AAACAAEAAAAuAP//AAADAAEAAAAuAAAAAAADAAYAAAAtAAAAAAACAAYAAAAsAAAAAAACAAYAAAArAAAAAAACAAYAAAAqAAAAAAACAAYAAAApAAAAAAABAAYAAAApAAEAAAABAAcAAAAqAAEAAAACAAcAAAArAAEAAAACAAcAAAAsAAEAAAACAAcAAAAtAAEAAAACAAcAAAAuAAEAAAADAAcAAAAwAP7/AAABAAIAAAAwAP//AAABAAYAAAAwAAAAAAABAAcAAAAxAP//AAACAAYAAAAyAP//AAACAAYAAAAzAP//AAACAAYAAAA0AP//AAACAAYAAAA1AP//AAACAAYAAAA2AP//AAACAAYAAAA3AP//AAACAAYAAAA4AP//AAACAAYAAAA5AP//AAACAAYAAAA6AP//AAACAAYAAAA7AP//AAACAAYAAAA8AP//AAACAAYAAAA9AP//AAACAAYAAAA+AP//AAACAAYAAAAxAAAAAAACAAcAAAAyAAAAAAACAAcAAAAzAAAAAAACAAcAAAA0AAAAAAACAAcAAAA1AAAAAAACAAcAAAA2AAAAAAACAAcAAAA3AAAAAAACAAcAAAA4AAAAAAACAAcAAAA5AAAAAAACAAcAAAA6AAAAAAACAAcAAAA7AAAAAAACAAcAAAA8AAAAAAACAAcAAAA9AAAAAAACAAcAAAA+AAAAAAACAAcAAAAxAP3/AAABAAIAAAAyAPz/AAABAAIAAAAzAPv/AAABAAIAAAA0APv/AAACAAIAAAA1APv/AAACAAIAAAA2APv/AAACAAIAAAA3APv/AAACAAIAAAA4APv/AAADAAIAAAAzAPz/AAACAAIAAAA0APz/AAACAAIAAAA1APz/AAACAAIAAAA2APz/AAACAAIAAAA3APz/AAACAAIAAAA4APz/AAACAAIAAAA5APz/AAADAAIAAAAyAP3/AAACAAIAAAAzAP3/AAACAAIAAAA0AP3/AAACAAIAAAA1AP3/AAACAAIAAAA2AP3/AAACAAIAAAA3AP3/AAACAAIAAAA4AP3/AAACAAIAAAA5AP3/AAACAAIAAAAxAP7/AAACAAIAAAAyAP7/AAACAAIAAAAzAP7/AAACAAIAAAA0AP7/AAACAAIAAAA1AP7/AAACAAIAAAA2AP7/AAACAAIAAAA3AP7/AAACAAIAAAA4AP7/AAACAAIAAAA5AP7/AAACAAIAAAA0APr/AAABAAIAAAA1APn/AAABAAIAAAA2APn/AAADAAIAAAA3APr/AAADAAIAAAA1APr/AAACAAIAAAA2APr/AAACAAIAAAA6AP3/AAADAAIAAAA6AP7/AAACAAIAAAA7AP7/AAADAAIAAAA=")
+tile_set = ExtResource("2_xfk5q")
+
+[node name="Player" parent="." unique_id=796163496 instance=ExtResource("3_xfk5q")]
+move_speed = null
+acceleration = null
+braking = null
+gravity = null
+jump_force = null
+health = null
+jump_height = null
+jump_time_to_peak = null
+jump_time_to_descent = null
+
+[node name="Coins" type="Node" parent="." unique_id=1676752547]
+
+[node name="Coin2" parent="Coins" unique_id=1790799976 instance=ExtResource("5_6444e")]
+position = Vector2(109, -8)
+
+[node name="Coin3" parent="Coins" unique_id=1322750547 instance=ExtResource("5_6444e")]
+position = Vector2(189, 10)
+
+[node name="Coin4" parent="Coins" unique_id=1036254728 instance=ExtResource("5_6444e")]
+position = Vector2(261, 28)
+
+[node name="Coin5" parent="Coins" unique_id=45343401 instance=ExtResource("5_6444e")]
+position = Vector2(405, 28)
+
+[node name="Coin6" parent="Coins" unique_id=1986864470 instance=ExtResource("5_6444e")]
+position = Vector2(634, -27)
+
+[node name="Coin7" parent="Coins" unique_id=1131887647 instance=ExtResource("5_6444e")]
+position = Vector2(911, -80)
+
+[node name="Coin8" parent="Coins" unique_id=2048625129 instance=ExtResource("5_6444e")]
+position = Vector2(893, -62)
+
+[node name="Coin9" parent="Coins" unique_id=1897087494 instance=ExtResource("5_6444e")]
+position = Vector2(811, -26)
+
+[node name="Coin10" parent="Coins" unique_id=1156363212 instance=ExtResource("5_6444e")]
+position = Vector2(763, -25)
+
+[node name="Enemies" type="Node" parent="." unique_id=566966620]
+
+[node name="Enemy" parent="Enemies" unique_id=303941020 instance=ExtResource("4_7p6j4")]
+position = Vector2(55, 17)
+
+[node name="Enemy2" parent="Enemies" unique_id=1074336088 instance=ExtResource("4_7p6j4")]
+position = Vector2(164, 27)
+
+[node name="Enemy3" parent="Enemies" unique_id=1541438312 instance=ExtResource("4_7p6j4")]
+position = Vector2(224, 58)
+move_direction = Vector2(0, -80)
+move_speed = 30.0
+
+[node name="EndFlag" parent="." unique_id=1154581768 instance=ExtResource("6_evi0p")]
+position = Vector2(976, -134)
+scene_to_load = ExtResource("8_xrdnt")

@@ -1,0 +1,30 @@
+# Godot 4
+.godot/
+
+# Godot 3 legacy cache
+.import/
+
+# Export settings / build output
+export.cfg
+export_presets.cfg
+builds/
+exports/
+
+# Exported binaries
+*.exe
+*.apk
+*.aab
+*.ipa
+*.app
+*.dmg
+*.zip
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Backup/temp
+*~
+*.tmp
+*.bak

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://ctguq6b7s2tln"]
+
+[ext_resource type="Script" uid="uid://c4n2qouf6lp86" path="res://Scripts/intro_cinematic.gd" id="1_b226h"]
+[ext_resource type="Texture2D" uid="uid://cn7ccrbhnl15o" path="res://Sprites/Cutscenes/Intro/intro_1.png" id="2_duh1u"]
+[ext_resource type="Texture2D" uid="uid://c671q5pftgtv6" path="res://Sprites/Cutscenes/Intro/intro_2.png" id="3_hwjxs"]
+[ext_resource type="Texture2D" uid="uid://ds02hkrxwhqe3" path="res://Sprites/Cutscenes/Intro/intro_3.png" id="4_rsiac"]
+[ext_resource type="Texture2D" uid="uid://cl5cjr11wvge3" path="res://Sprites/Cutscenes/Intro/intro_4.png" id="5_3bmuq"]
+[ext_resource type="Texture2D" uid="uid://c0jrl8u1tomue" path="res://Sprites/Cutscenes/Intro/intro_5.png" id="6_rsiac"]
+
+[node name="IntroCinematic" type="Control" unique_id=1992506174]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b226h")
+slides = Array[Texture2D]([ExtResource("2_duh1u"), ExtResource("3_hwjxs"), ExtResource("4_rsiac"), ExtResource("5_3bmuq"), ExtResource("6_rsiac")])
+
+[node name="SfondoNero" type="ColorRect" parent="." unique_id=1782846433]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09239707, 0.09239706, 0.09239706, 1)
+
+[node name="Slideshow" type="TextureRect" parent="." unique_id=1778014722]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 4
