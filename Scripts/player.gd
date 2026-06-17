@@ -11,10 +11,16 @@ signal shoot(pos: Vector2, dir: Vector2)
 
 var move_input : float
 
+# direzione dello sparo 
+var facing_direction := Vector2.RIGHT
+
 @onready var sprite : Sprite2D = $Sprite
 @onready var anim : AnimationPlayer = $AnimationPlayer
 @onready var audio : AudioStreamPlayer = $AudioStreamPlayer
 @onready var reload_timer : Timer = $Timer/ReloadTimer
+@onready var shoot_point: Marker2D = $ShootPoint
+@onready var cross_hair: Sprite2D = $Crosshair
+
 
 var direction_x: float
 var can_move := true
@@ -40,6 +46,9 @@ var coin_sfx : AudioStream = preload("res://Audio/coin.wav")
 @export var acceleration : float = 600.0
 @export var braking : float = 800.0
 
+@export_category("shooting")
+@export var crosshair_distance: float = 50
+
 func _physics_process(delta):
 	if not can_move:
 		velocity.x = 0
@@ -51,6 +60,10 @@ func _physics_process(delta):
 	
 	# get the move input
 	move_input = Input.get_axis("move_left", "move_right")
+	if move_input > 0:
+		facing_direction = Vector2.RIGHT
+	elif move_input < 0:
+		facing_direction = Vector2.LEFT
 	# movement
 	#if move_input != 0:
 	#	velocity.x = lerp(velocity.x, move_input * move_speed, acceleration * delta)
@@ -68,7 +81,7 @@ func _physics_process(delta):
 		
 	if Input.is_action_just_pressed("shoot") and not reload_timer.time_left:
 		
-		shoot.emit(position, get_local_mouse_position().normalized())
+		shoot.emit(shoot_point.global_position, facing_direction)
 		reload_timer.start()
 	
 	move_and_slide()
@@ -87,6 +100,7 @@ func _process(_delta):
 			get_tree().reload_current_scene()
 	
 	_manage_animation()
+	cross_hair.update(get_local_mouse_position().normalized(), crosshair_distance)
 
 func _manage_animation ():
 	if not is_on_floor():
@@ -128,3 +142,6 @@ func get_custom_gravity() -> float:
 		return jump_gravity
 	else:
 		return fall_gravity
+
+func hit():
+	take_damage(1)

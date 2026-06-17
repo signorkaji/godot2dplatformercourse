@@ -7,6 +7,7 @@ class_name BaseLevel
 
 @export var bullet_scene: PackedScene
 @export var level_title := "LEVEL 1"
+var explosion_scene = preload("res://Scenes/explosion.tscn")
 
 @onready var player = $Player
 
@@ -14,21 +15,27 @@ class_name BaseLevel
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print("BASE LEVEL: ready partito")
-	print("Player trovato: ", player)
-	
 	player.shoot.connect(_on_player_shoot)
-	print("BASE LEVEL: signal collegato")
+	for drone in get_tree().get_nodes_in_group("Drones"):
+		print(drone)
+		drone.connect('explode', create_explosion)
 
+func create_explosion(pos:Vector2):
+	var explosion = explosion_scene.instantiate()
+	explosion.setup(pos)
+	call_deferred('_add_explosion', explosion)
+
+func _add_explosion(explosion):
+	bullets_container.add_child(explosion)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
 func _on_player_shoot(spawn_position: Vector2, direction: Vector2) -> void:
-	print("SHOOT ricevuto")
-	print("spawn_position: ", spawn_position)
-	print("direction: ", direction)
+	#print("SHOOT ricevuto")
+	#print("spawn_position: ", spawn_position)
+	#print("direction: ", direction)
 	if bullet_scene == null:
 		push_warning("Bullet scene non assegnata")
 		return
@@ -37,5 +44,5 @@ func _on_player_shoot(spawn_position: Vector2, direction: Vector2) -> void:
 	bullet.global_position = spawn_position
 	bullet.direction = direction
 	
-	print("Bullet creata: ", bullet)
-	print("Bullet global_position: ", bullet.global_position)
+	#print("Bullet creata: ", bullet)
+	#print("Bullet global_position: ", bullet.global_position)

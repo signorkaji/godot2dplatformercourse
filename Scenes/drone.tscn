@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://f2onls5stwot"]
+
+[ext_resource type="Script" uid="uid://cdjj005d2gae4" path="res://Scripts/drone.gd" id="1_o36xs"]
+[ext_resource type="Texture2D" uid="uid://cm3f3t88uccr8" path="res://Sprites/Characters/drone.png" id="1_ws5iu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o36xs"]
+atlas = ExtResource("1_ws5iu")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3b1v"]
+atlas = ExtResource("1_ws5iu")
+region = Rect2(32, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x74uf"]
+atlas = ExtResource("1_ws5iu")
+region = Rect2(64, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2b23"]
+atlas = ExtResource("1_ws5iu")
+region = Rect2(96, 0, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n202n"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o36xs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3b1v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x74uf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2b23")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ws5iu"]
+radius = 9.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o36xs"]
+radius = 102.0049
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i3b1v"]
+radius = 15.033297
+
+[node name="Drone" type="CharacterBody2D" unique_id=1885473895 groups=["Drones"]]
+collision_layer = 4
+collision_mask = 11
+script = ExtResource("1_o36xs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=931100561]
+sprite_frames = SubResource("SpriteFrames_n202n")
+frame_progress = 0.08445834
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=401210190]
+shape = SubResource("CircleShape2D_ws5iu")
+
+[node name="PlayerDetectionArea" type="Area2D" parent="." unique_id=477204803]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetectionArea" unique_id=1021882008]
+shape = SubResource("CircleShape2D_o36xs")
+
+[node name="CollisionShape2D2" type="Area2D" parent="." unique_id=1098981166]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionShape2D2" unique_id=2145947069]
+shape = SubResource("CircleShape2D_i3b1v")
+
+[connection signal="body_entered" from="PlayerDetectionArea" to="." method="_on_player_detection_area_body_entered"]
+[connection signal="body_exited" from="PlayerDetectionArea" to="." method="_on_player_detection_area_body_exited"]
+[connection signal="body_entered" from="CollisionShape2D2" to="." method="_on_collision_shape_2d_2_body_entered"]
